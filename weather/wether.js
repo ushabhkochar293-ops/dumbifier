@@ -42,6 +42,41 @@ const weatherIcon = document.querySelector(".weather-icon");
       weatherIcon.src = "./images/snow.png";
       document.body.classList.add("bg-snow");
    }
+   else if(data.weather[0].main == "Thunderstrom"){
+      weatherIcon.src = "./images/thunderstrom.png";
+      document.body.classList.add("bg-thunderstrom");
+   }
+   else if(data.weather[0].main == "Haze"){
+      weatherIcon.src = "./images/haze.png";
+      document.body.classList.add("bg-haze");
+   }
+   else if(data.weather[0].main == "Smoke"){
+      weatherIcon.src = "./images/smoke.png";
+      document.body.classList.add("bg-smoke");
+   }
+   else if(data.weather[0].main == "Fog"){
+      weatherIcon.src = "./images/fog.png";
+      document.body.classList.add("bg-fog");}
+   else if(data.weather[0].main == "Sand"){
+      weatherIcon.src = "./images/sand.png";
+      document.body.classList.add("bg-sand");
+   }
+   else if(data.weather[0].main == "Ash"){
+      weatherIcon.src = "./images/ash.png";
+      document.body.classList.add("bg-ash");
+   }
+   else if(data.weather[0].main == "Squall"){
+      weatherIcon.src = "./images/squall.png";
+      document.body.classList.add("bg-squall");
+   }
+   else if(data.weather[0].main == "Tornado"){
+      weatherIcon.src = "./images/tornado.png";
+      document.body.classList.add("bg-tornado");
+   }
+   else if(data.weather[0].main == "Dust"){
+      weatherIcon.src = "./images/dust.png";
+      document.body.classList.add("bg-dust");
+   }
  document.querySelector(".weather").style.display = "block";
  document.querySelector(".error").style.display = "none";
 }
