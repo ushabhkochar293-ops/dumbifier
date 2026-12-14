@@ -46,8 +46,8 @@ body.bg-clouds::before{
     opacity:0.65;
     width:200%;
     background-image:
- radial-gradient(ellipse 260px 90px at 20% 25%, rgba(255,255,255,0.45)0%,transparent 70%),
- radial-gradient(ellipse 340px 110px at 60% 18%, rgba(255,255,255,0.35)0%,transparent 70%),
+ radial-gradient(ellipse 260px 90px at 20% 25%, rgba(255,255,255,0.45) 0%,transparent 70%),
+ radial-gradient(ellipse 340px 110px at 60% 18%, rgba(255,255,255,0.35) 0%,transparent 70%),
  radial-gradient(ellipse 300px 100px at 85% 35%, rgba(255,255,255,0.4)0%,transparent 70%);
  animation: moveClouds 28s linear infinite;
 }
@@ -55,8 +55,8 @@ body.bg-clouds::after{
     opacity:0.45;
     width:200%;
     background-image:
-    radial-gradient(ellipse 400px 130px at 35% 65%,rgba(255,255,255,0.3)0%, transparent 75%),
-    radial-gradient(ellipse 320px 100px at 75% 75%,rgba(255,255,255,0.3)0%,transparent 75%);
+    radial-gradient(ellipse 400px 130px at 35% 65%,rgba(255,255,255,0.3) 0%, transparent 75%),
+    radial-gradient(ellipse 320px 100px at 75% 75%,rgba(255,255,255,0.3) 0%,transparent 75%);
     animation: moveClouds 45s linear infinite reverse;
 }
 @keyframes moveClouds{
@@ -67,16 +67,17 @@ body.bg-rain{
     background: linear-gradient(135deg,#0f2027 0%,#203a43 50%,#2c5364 100%);
 }
 body.bg-rain::before{
-    opacity:0.45;
+    opacity:0.75;
     background-image:
-    linear-gradient(105deg, rgba(255,255,255,0.25) 1px,transparent 1px),
-    linear-gradient(15deg, rgba(255,255,255,0.25) 1px,transparent 1px);
-    background-size: 70px 100%,45px 100%;
-    background-position: 0 0, 25px 0;
-    animation: heavyRain 0.5s linear infinite;}
+      radial-gradient(2px 18px at 20px 30px, rgba(255,255,255,0.55) 50%, transparent 100%),
+    radial-gradient(1.5px 14px at 55px 80px, rgba(255,255,255,0.4) 50%, transparent 100%);
+    background-size: 80px 120px;
+    transform: rotate(12deg) scale(1.2);
+    animation: heavyRain 0.55s linear infinite;
+}
 @keyframes heavyRain{
-    0%{background-position:0 0, 25px 0;}
-    100%{background-position: -30px 600px, -5px 450px;}
+    0%{background-position:0 0;}
+    100%{background-position: 0 240px;}
 }
 body.bg-drizzle{
     background: linear-gradient( 135deg,#243b55 0%,#3a7bd5 100%);
@@ -84,16 +85,16 @@ body.bg-drizzle{
 body.bg-drizzle::before{
     opacity:0.9;
     background-image:
-    radial-gradient(circle at 22px 22px, rgba(255,255,255,0.95)1px, rgba(255,255,255,0.25)3px, rgba(0,0,0,0.1)5px, transparent 6px),
-    radial-gradient(circle at 42px 42px, rgba(255,255,255,0.9)1.5px, rgba(255,255,255,0.2)4px, rgba(0,0,0,0.1)6px, transparent 7px),
-    radial-gradient(circle at 110px 110px, rgba(255,255,255,0.85)1px, rgba(255,255,255,0.2)3px, transparent 5px);
+    radial-gradient(circle at 22px 22px, rgba(255,255,255,0.95) 1px, rgba(255,255,255,0.25)3px, rgba(0,0,0,0.1)5px, transparent 6px),
+    radial-gradient(circle at 42px 42px, rgba(255,255,255,0.9) 1.5px, rgba(255,255,255,0.2)4px, rgba(0,0,0,0.1)6px, transparent 7px),
+    radial-gradient(circle at 110px 110px, rgba(255,255,255,0.85) 1px, rgba(255,255,255,0.2)3px, transparent 5px);
     background-size: 140px 200px;
     animation:windowDrizzle 5s linear infinite;}
 body.bg-drizzle::after{
     opacity:0.65;
     background-image:
-    radial-gradient(circle at 45px 110px, rgba(255,255,255,0.9)1px, rgba(255,255,255,0.2)2.5px, transparent 4px),
-    radial-gradient(circle at 95px 30px, rgba(255,255,255,0.85)1px, rgba(255,255,255,0.2)3px, transparent 5px);
+    radial-gradient(circle at 45px 110px, rgba(255,255,255,0.9) 1px, rgba(255,255,255,0.2) 2.5px, transparent 4px),
+    radial-gradient(circle at 95px 30px, rgba(255,255,255,0.85) 1px, rgba(255,255,255,0.2) 3px, transparent 5px);
     background-size : 160px 240px;
     animation:windowDrizzle 8s linear infinite;
 }
@@ -133,7 +134,7 @@ body.bg-mist{
 body.bg-mist::before{
     opacity:0.45;
     width: 150%;
-    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3)0%,transparent 65%);
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3) 0%,transparent 65%);
     animation: driftingMist 10s ease-in-out infinite alternate;
 }
 @keyframes driftingMist{
@@ -144,11 +145,12 @@ body.bg-thunderstorm{
     background:linear-gradient(135deg,#141e30 0%,#243b55 100%);
 }
 body.bg-thunderstorm::before{
-    opacity:0.35;
+    opacity:0.65;
     background-image:
-    linear-gradient(105deg, rgba(255,255,255,0.25)1px, transparent 1px),
-    linear-gradient(105deg, rgba(255,255,255,0.25)1px, transparent 1px);
-    background-size: 65px 100%,40px 100%;
+   radial-gradient(2px 18px at 20px 30px, rgba(255,255,255,0.5) 50%, transparent 100%),
+    radial-gradient(1.5px 14px at 55px 80px, rgba(255,255,255,0.35) 50%, transparent 100%);
+    background-size: 80px 120px;
+    transform: rotate(12deg) scale(1.2);
     animation: heavyRain 0.45s linear infinite;
 }
 body.bg-thunderstorm::after{
@@ -167,7 +169,7 @@ body.bg-haze{
 }
 body.bg-haze::before{
     opacity:0.45;
-    background: radial-gradient(circle at 50% 40%, rgba(255,235,200,0.45)0%, transparent 70%);
+    background: radial-gradient(circle at 50% 40%, rgba(255,235,200,0.45) 0%, transparent 70%);
     animation: hazePuls 7s ease-in-out infinite alternate;
 }
 @keyframes hazePuls{
@@ -180,7 +182,7 @@ body.bg-smoke{
 body.bg-smoke::before{
     opacity:0.45;
     background:
-    radial-gradient(circle at 30% 70%, rgba(180,180,180,0.25)0%, transparent 60%),
+    radial-gradient(circle at 30% 70%, rgba(180,180,180,0.25) 0%, transparent 60%),
     radial-gradient(circle at 70% 30%, rgba(150,150,150,0.2)0%, transparent 60%);
     animation: driftingSmoke 12s ease-in-out infinite alternate;
 }
@@ -207,8 +209,8 @@ body.bg-sand{
 body.bg-sand::before{
     opacity:0.5;
     background-image:
-    radial-gradient(circle at 20% 30%, rgba(255,235,190,0.6)1.5px, transparent 2.5px),
-    radial-gradient(circle at 70% 80%, rgba(255,220,160,0.5)2px,transparent 3px);
+    radial-gradient(circle at 20% 30%, rgba(255,235,190,0.6) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 70% 80%, rgba(255,220,160,0.5) 2px,transparent 3px);
     background-size: 180px 180px;
     animation: sandBlow 2.5s linear infinite;   
 }
@@ -250,7 +252,7 @@ body.bg-squall{
 }
 body.bg-squall::before{
     opacity:0.45;
-    background-image: linear-gradient(180deg,rgba(255,255,255,0.2)1px, transparent 1px);
+    background-image: linear-gradient(180deg,rgba(255,255,255,0.2) 1px, transparent 1px);
     background-size: 100% 70px;
     animation: squallBlow 0.8s linear infinite;
 }
@@ -270,6 +272,101 @@ body.bg-tornado::before{
 @keyframes tornadoSpin{
     0%{transform:scale(1.5) rotate(0deg);}
     100%{transform:scale(1.5) rotate(360deg);}
+}
+body.bg-clear-night{
+    background:linear-gradient(135deg,#090d16 0%,#162238 60%,#1e3250 100%);}
+body.bg-clear-night::before{
+    opacity:0.9;
+    background:
+    radial-gradient(circle at 80% 18%, rgba(255,255,240,0.85) 0%, rgba(255,255,255,0.15) 12%, transparent 35%),
+    radial-gradient(circle at 15% 25%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 45% 15%, #fff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 65% 40%,  #fff 1px, transparent 2px);
+    background-size: 100% 100%, 250px 250px, 300px 300px, 220px 220px;
+    animation: starTwinkle 6s ease-in-out infinite alternate;
+}
+@keyframes starTwinkle{
+    0%{opacity: 0.65;}
+    100%{opacity:1;}
+}
+body.bg-clouds-night{
+    background: linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#334155 100%);
+}
+body.bg-clouds-night::before{
+    opacity:0.25;
+    width:200%;
+    background-image:
+    radial-gradient(ellipse 260px 90px at 20% 25%,rgba(255,255,255,0.45) 0%,transparent 70%),
+    radial-gradient(ellipse 340px 110px at 60% 18%, rgba(255,255,255,0.35) 0%,transparent 70%),
+    radial-gradient(ellipse 300px 100px at 85% 35%, rgba(255,255,255,0.4) 0%,transparent 70%);
+    animation: moveClouds 28s linear infinite; 
+}
+body.bg-clouds-night::after{
+    opacity:0.2;
+    width:200%;
+    background-image: 
+    radial-gradient(ellipse 400px 130px at 35% 65%,rgba(255,255,255,0.3) 0%,transparent 75%),
+    radial-gradient(ellipse 320px 100px at 75% 75%,rgba(255,255,255,0.3) 0%,transparent 75%);
+    animation: moveClouds 45s linear infinite reverse;
+}
+body.bg-drizzle-night{
+    background:linear-gradient(135deg,#090d16 0%,#162447 100%);
+}
+body.bg-drizzle-night::before{
+    opacity: 0.8;
+    background-image: 
+    radial-gradient(circle at 22px 22px, rgba(255,255,255,0.95) 1px, rgba(255,255,255,0.25)3px, rgba(0,0,0,0.1) 5px, transparent 6px),
+    radial-gradient(circle at 42px 42px, rgba(255,255,255,0.9) 1.5px, rgba(255,255,255,0.2) 4px, rgba(0,0,0,0.1) 6px, transparent 7px),
+    radial-gradient(circle at 110px 110px, rgba(255,255,255,0.85) 1px, rgba(255,255,255,0.2) 3px, transparent 5px);
+    background-size: 140px 200px;
+    animation: windowDrizzle 5s linear infinite;
+}
+body.bg-drizzle-night::after{
+    opacity:0.55;
+    background-image: 
+    radial-gradient(circle at 45px 110px, rgba(255,255,255,0.9) 1px,rgba(255,255,255,0.2) 2.5px,transparent 4px)
+    radial-gradient(circle at 95px 30px,rgba(255,255,255,0.85) 1px,rgba(255,255,255,0.2) 3px,transparent 5px);
+    background-size: 160px 240px;
+    animation: windowDrizzle 8s linear infinite;
+}
+body.bg-mist-night{
+    background: linear-gradient(135deg,#0f172a 0%,#1e293b 100%);
+}
+body.bg-mist-night::before{
+    opacity:0.35;
+    width:150%;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.25) 0%,transparent 65%);
+    animation: driftingMist 10s ease-in-out infinite alternate;
+}
+
+body.bg-fog-night{
+    background: linear-gradient(135deg,#0f172a 0%,#1e293b 100%);
+}
+body.bg-fog-night::before{
+    opacity:0.4;
+    width:200%;
+    background: linear-gradient(90deg, transparent 0%,rgba(255,255,255,0.2) 50%, transparent 100%);
+    animation: fogRoll 14s ease-in-out infinite alternate;
+}
+
+body.bg-haze-night{
+    background: linear-gradient(135deg,#1c1917 0%,#292524 100%);
+}
+body.bg-haze-night::before{
+    opacity:0.35;
+    background: radial-gradient(circle at 50% 40%, rgba(255,235,200,0.3) 0%, transparent 70%);
+    animation: hazePuls 7s ease-in-out infinite alternate;
+}
+body.bg-sand-night{
+    background:linear-gradient(135deg,#1c1917 0%,#292524 100%);
+}
+body.bg-sand-night::before{
+    opacity:0.4;
+    background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,235,190,0.45) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 70% 80%, rgba(255,220,160,0.35) 2px,transparent 3px);
+    background-size: 180px 180px;
+    animation: sandBlow 2.5s linear infinite;
 }
 .card{
    width:90%;
