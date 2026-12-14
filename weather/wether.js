@@ -17,7 +17,7 @@ const weatherIcon = document.querySelector(".weather-icon");
     document.querySelector(".temparature").innerHTML = Math.round(data.main.temp) +"°C";
     document.querySelector(".humidity").innerHTML = data.main.humidity +"%";
     document.querySelector(".wind").innerHTML = data.wind.speed + "km/h";
-    document.body.class="";
+    document.body.className="";
  if(data.weather[0].main == "Clouds"){
         weatherIcon.src = "./images/clouds.png";
         document.body.classList.add("bg-clouds")
@@ -42,9 +42,9 @@ const weatherIcon = document.querySelector(".weather-icon");
       weatherIcon.src = "./images/snow.png";
       document.body.classList.add("bg-snow");
    }
-   else if(data.weather[0].main == "Thunderstrom"){
-      weatherIcon.src = "./images/thunderstrom.png";
-      document.body.classList.add("bg-thunderstrom");
+   else if(data.weather[0].main == "Thunderstorm"){
+      weatherIcon.src = "./images/thunderstorm.png";
+      document.body.classList.add("bg-thunderstorm");
    }
    else if(data.weather[0].main == "Haze"){
       weatherIcon.src = "./images/haze.png";
