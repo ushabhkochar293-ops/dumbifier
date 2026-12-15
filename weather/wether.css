@@ -48,7 +48,7 @@ body.bg-clouds::before{
     background-image:
  radial-gradient(ellipse 260px 90px at 20% 25%, rgba(255,255,255,0.45) 0%,transparent 70%),
  radial-gradient(ellipse 340px 110px at 60% 18%, rgba(255,255,255,0.35) 0%,transparent 70%),
- radial-gradient(ellipse 300px 100px at 85% 35%, rgba(255,255,255,0.4)0%,transparent 70%);
+ radial-gradient(ellipse 300px 100px at 85% 35%, rgba(255,255,255,0.4) 0%,transparent 70%);
  animation: moveClouds 28s linear infinite;
 }
 body.bg-clouds::after{
@@ -85,9 +85,9 @@ body.bg-drizzle{
 body.bg-drizzle::before{
     opacity:0.9;
     background-image:
-    radial-gradient(circle at 22px 22px, rgba(255,255,255,0.95) 1px, rgba(255,255,255,0.25)3px, rgba(0,0,0,0.1)5px, transparent 6px),
-    radial-gradient(circle at 42px 42px, rgba(255,255,255,0.9) 1.5px, rgba(255,255,255,0.2)4px, rgba(0,0,0,0.1)6px, transparent 7px),
-    radial-gradient(circle at 110px 110px, rgba(255,255,255,0.85) 1px, rgba(255,255,255,0.2)3px, transparent 5px);
+    radial-gradient(circle at 22px 22px, rgba(255,255,255,0.95) 1px, rgba(255,255,255,0.25) 3px, rgba(0,0,0,0.1) 5px, transparent 6px),
+    radial-gradient(circle at 42px 42px, rgba(255,255,255,0.9) 1.5px, rgba(255,255,255,0.2) 4px, rgba(0,0,0,0.1) 6px, transparent 7px),
+    radial-gradient(circle at 110px 110px, rgba(255,255,255,0.85) 1px, rgba(255,255,255,0.2) 3px, transparent 5px);
     background-size: 140px 200px;
     animation:windowDrizzle 5s linear infinite;}
 body.bg-drizzle::after{
@@ -183,7 +183,7 @@ body.bg-smoke::before{
     opacity:0.45;
     background:
     radial-gradient(circle at 30% 70%, rgba(180,180,180,0.25) 0%, transparent 60%),
-    radial-gradient(circle at 70% 30%, rgba(150,150,150,0.2)0%, transparent 60%);
+    radial-gradient(circle at 70% 30%, rgba(150,150,150,0.2) 0%, transparent 60%);
     animation: driftingSmoke 12s ease-in-out infinite alternate;
 }
 @keyframes driftingSmoke{
