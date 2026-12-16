@@ -324,7 +324,7 @@ body.bg-drizzle-night::before{
 body.bg-drizzle-night::after{
     opacity:0.55;
     background-image: 
-    radial-gradient(circle at 45px 110px, rgba(255,255,255,0.9) 1px,rgba(255,255,255,0.2) 2.5px,transparent 4px)
+    radial-gradient(circle at 45px 110px, rgba(255,255,255,0.9) 1px,rgba(255,255,255,0.2) 2.5px,transparent 4px),
     radial-gradient(circle at 95px 30px,rgba(255,255,255,0.85) 1px,rgba(255,255,255,0.2) 3px,transparent 5px);
     background-size: 160px 240px;
     animation: windowDrizzle 8s linear infinite;
