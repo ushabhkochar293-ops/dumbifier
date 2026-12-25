@@ -1,11 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>calculator</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator</title>
+  <link rel="stylesheet" href="cal.css" />
+  <link rel="stylesheet" href="https://googleapis.com" />
+
 </head>
 <body>
-    
+  <div class="dabba">
+    <main class="cal">
+      
+      <div class="screen">
+        <div class="pre" id="pre"></div>
+        <input type="text" id="dis" readonly placeholder="0" />
+      </div>
+
+      <div class="keypad" id="keypad">
+        <button type="button" class="k d" data-action="clear"><span>AC</span></button>
+        <button type="button" class="k d" data-action="delete"><span>⌫</span></button>
+        <button type="button" class="k" data-action="parens"><span>( )</span></button>
+        <button type="button" class="k op" data-val="÷"><span>÷</span></button>
+
+        <button type="button" class="k" data-val="7"><span>7</span></button>
+        <button type="button" class="k" data-val="8"><span>8</span></button>
+        <button type="button" class="k" data-val="9"><span>9</span></button>
+        <button type="button" class="k op" data-val="×"><span>×</span></button>
+
+        <button type="button" class="k" data-val="4"><span>4</span></button>
+        <button type="button" class="k" data-val="5"><span>5</span></button>
+        <button type="button" class="k" data-val="6"><span>6</span></button>
+        <button type="button" class="k op" data-val="+"><span>+</span></button>
+
+        <button type="button" class="k" data-val="1"><span>1</span></button>
+        <button type="button" class="k" data-val="2"><span>2</span></button>
+        <button type="button" class="k" data-val="3"><span>3</span></button>
+        <button type="button" class="k op" data-val="-"><span>−</span></button>
+
+        <button type="button" class="k" data-val="00"><span>00</span></button>
+        <button type="button" class="k" data-val="0"><span>0</span></button>
+        <button type="button" class="k" data-val="."><span>.</span></button>
+        <button type="button" class="k m" data-action="equals"><span>=</span></button>
+      </div>
+
+    </main>
+  </div>
 </body>
 </html>
