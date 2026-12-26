@@ -45,7 +45,7 @@ function display(a){
         if(dis.value.slice(-1)=='.' && b==1){
             decuse=false;
             b=0;
-            dis.value=0;
+            dis.value='';
         }
         else if(dis.value.slice(-1)=='+' || dis.value.slice(-1)=='-' || dis.value.slice(-1)=='x' || dis.value.slice(-1)=='÷'){
             op=true;
