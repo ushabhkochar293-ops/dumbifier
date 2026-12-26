@@ -23,7 +23,7 @@ function display(a){
      else if((a.target.closest('button').dataset.val=='0' || a.target.closest('button').dataset.val=='00') && b>0){
           dis.value+=a.target.closest('button').dataset.val;
          }
-     else if((a.target.closest('button').dataset.val=='+' || a.target.closest('button').dataset.val=='-' && a.target.closest('button').dataset.val=='x' && a.target.closest('button').dataset.val=='÷') && b>0 && op){
+     else if((a.target.closest('button').dataset.val=='+' || a.target.closest('button').dataset.val=='-' || a.target.closest('button').dataset.val=='x' || a.target.closest('button').dataset.val=='÷') && b>0 && op){
          dis.value+=a.target.closest('button').dataset.val;
          decuse=false;
          b=0;
