@@ -3,6 +3,7 @@ const keypad=document.getElementById('keypad');
 let b=0;
 let op=true;
 let decuse=false;
+let c=0;
 function display(a){
  if(a.target.closest('button')){
      if(a.target.closest('button').dataset.val=='1' || a.target.closest('button').dataset.val=='2' || a.target.closest('button').dataset.val=='3' || a.target.closest('button').dataset.val=='4' || a.target.closest('button').dataset.val=='5' || a.target.closest('button').dataset.val=='6' || a.target.closest('button').dataset.val=='7' || a.target.closest('button').dataset.val=='8' || a.target.closest('button').dataset.val=='9'  ){
@@ -22,13 +23,46 @@ function display(a){
         }
      else if((a.target.closest('button').dataset.val=='0' || a.target.closest('button').dataset.val=='00') && b>0){
           dis.value+=a.target.closest('button').dataset.val;
+          b++;
+           if(a.target.closest('button').dataset.val=='00'){
+             b++;
+            }
          }
      else if((a.target.closest('button').dataset.val=='+' || a.target.closest('button').dataset.val=='-' || a.target.closest('button').dataset.val=='x' || a.target.closest('button').dataset.val=='÷') && b>0 && op){
          dis.value+=a.target.closest('button').dataset.val;
          decuse=false;
+         c=b;
          b=0;
          op=false;
-     }  
+        }  
+     else if(a.target.closest('button').dataset.action=='clear'){
+        dis.value='';
+        b=0;
+        decuse=false;
+        op=true;
+     }
+     else if(a.target.closest('button').dataset.action=='delete'){
+        if(dis.value.slice(-1)=='.' && b==1){
+            decuse=false;
+            b=0;
+            dis.value=0;
+        }
+        else if(dis.value.slice(-1)=='+' || dis.value.slice(-1)=='-' || dis.value.slice(-1)=='x' || dis.value.slice(-1)=='÷'){
+            op=true;
+            b=c;
+            c=0;
+         dis.value=dis.value.slice(0,-1)
+        }
+        else if(dis.value.slice(-1)=='.'){
+         b--;
+         dis.value=dis.value.slice(0,-1);
+         decuse=false;
+        }
+        else{
+            b--;
+         dis.value=dis.value.slice(0,-1);
+        }
+     }
     }
 }
 keypad.addEventListener('click',display);
