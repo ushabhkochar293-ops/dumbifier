@@ -7,6 +7,7 @@ let c=[];
 let open=true;
 function display(a){
  if(a.target.closest('button')){
+     if (a.target.closest('button').dataset.val) {
      if(a.target.closest('button').dataset.val=='1' || a.target.closest('button').dataset.val=='2' || a.target.closest('button').dataset.val=='3' || a.target.closest('button').dataset.val=='4' || a.target.closest('button').dataset.val=='5' || a.target.closest('button').dataset.val=='6' || a.target.closest('button').dataset.val=='7' || a.target.closest('button').dataset.val=='8' || a.target.closest('button').dataset.val=='9'  ){
          dis.value +=a.target.closest('button').dataset.val;
          b++;
@@ -36,7 +37,9 @@ function display(a){
          b=0;
          op=false;
         }  
-     else if(a.target.closest('button').dataset.action=='clear'){
+    }
+    else{
+        if(a.target.closest('button').dataset.action=='clear'){
         dis.value='';
         b=0;
         c=[];
@@ -53,7 +56,7 @@ function display(a){
             else if(dis.value.slice(-1)=='+' || dis.value.slice(-1)=='-' || dis.value.slice(-1)=='x' || dis.value.slice(-1)=='÷'){
              op=true;
              if(c.length>0){
-             b=c.pop;
+             b=c.pop();
             }
            else{
              b=0;
@@ -90,14 +93,18 @@ function display(a){
             open=false;
             c.push(b);
             op=false;
+            b=0;
+            decuse=false;
 
         }
         else if(open==false && op==true){
             dis.value+=')';
             open=true;
+            decuse=false;
             
         }
      }
     }
+}
 }
 keypad.addEventListener('click',display);
