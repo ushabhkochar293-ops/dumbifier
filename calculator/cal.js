@@ -4,11 +4,11 @@ let b=0;
 let op=true;
 let decuse=false;
 let c=[];
-let open=true;
+let open=0;
 function display(a){
  if(a.target.closest('button')){
      if (a.target.closest('button').dataset.val) {
-     if(a.target.closest('button').dataset.val>='1'&&  a.target.closest('button').dataset.val ){
+     if(a.target.closest('button').dataset.val>='1'&&  a.target.closest('button').dataset.val<='9' ){
          dis.value +=a.target.closest('button').dataset.val;
          b++;
          op=true;
@@ -18,7 +18,7 @@ function display(a){
          b++;
          decuse=true;
           }
-     else if( a.target.closest('button').dataset.val=='.' && !decuse){
+     else if( a.target.closest('button').dataset.val=='.' && decuse==false){
          dis.value+='.';
          b++;
          decuse=true;
@@ -45,77 +45,79 @@ function display(a){
         c=[];
         decuse=false;
         op=true;
-        open=true;
+        open=0;
         document.getElementById('pre').textContent = '';
 
      }
      else if(a.target.closest('button').dataset.action=='delete'){
          if(dis.value.slice(-1)=='.' && b==1){
-              decuse=false;
+             decuse=false;
              b=0;
-             dis.value='';
+             dis.value = dis.value.slice(0, -2);
             }
             else if(dis.value.slice(-1)=='+' || dis.value.slice(-1)=='-' || dis.value.slice(-1)=='x' || dis.value.slice(-1)=='÷'){
              op=true;
              if(c.length>0){
-             b=c.pop();
-            }
-           else{
-             b=0;
-            }
-         dis.value=dis.value.slice(0,-1)
-        }
+                  b=c.pop();
+                }
+             else{
+                 b=0;
+                }
+             dis.value=dis.value.slice(0,-1)
+             }
      else if(dis.value.slice(-1)=='.'){
          b--;
          dis.value=dis.value.slice(0,-1);
          decuse=false;
         }
-     else if( dis.value.slice(-1)=='('){
-            open=true;
-            if(c.length>0){
-                b=c.pop();
+     else if(dis.value.slice(-1) == '('){
+         open--;
+         if(c.length > 0){
+             b = c.pop();
             }
-            else{
-                b=0;
+         else{
+             b = 0;
             }
-            dis.value=dis.value.slice(0,-1);
+         dis.value = dis.value.slice(0, -1);
         }
-     else if(dis.value.slice(-1)==')'){
-         open=false;
-         dis.value=dis.value.slice(0,-1);
+        else if(dis.value.slice(-1) == ')'){
+         open++;
+         dis.value = dis.value.slice(0, -1);
         }
      else{
             b--;
          dis.value=dis.value.slice(0,-1);
         }
      }
-     else if(a.target.closest('button').dataset.action=='parens'){
-         if(open){
-              dis.value+='(';
-              open=false;
-              c.push(b);
-              op=false;
-              b=0;
-              decuse=false;
-
-        }
-         else if(open==false && op==true){
-              dis.value+=')';
-              open=true;
-             decuse=false;
+     else if(a.target.closest('button').dataset.action == 'parens'){
+         if(open > 0 && op == true){
+              dis.value += ')';
+             open--;
+             decuse = false;
+            }
+         else{
+              dis.value += '(';
+             open++;
+             c.push(b);
+             op = false;
+             b = 0;
+             decuse = false;
             }
         }
      else if(a.target.closest('button').dataset.action=='equals'){
          if(dis.value.slice(-1)=='('){
              dis.value=dis.value.slice(0,-1);
-             open=true;
+             open--;
             }
          if(dis.value.slice(-1)=='+' || dis.value.slice(-1)=='-' || dis.value.slice(-1)=='x' || dis.value.slice(-1)=='÷' ){
              dis.value=dis.value.slice(0,-1);
             }
-         if(open ==false){
+         if (dis.value == ''){
+             return;
+            }
+         while (open > 0){
              dis.value+=')';
-             open=true;
+             open--;
             }
          document.getElementById('pre').textContent = dis.value + ' =';
          let cal=dis.value[0];
@@ -123,17 +125,20 @@ function display(a){
              if(dis.value[i]=='(' && ((dis.value[i-1]>='0' && dis.value[i-1]<='9')|| dis.value[i-1] == ')')){
                  cal+='x('
                 }
-             else if((dis.value[i-1]>='0' && dis.value[i-1]<='9')&& dis.value[i-1]==')'){
-                 cal='x'+dis.value[i]
+             else if((dis.value[i]>='0' && dis.value[i]<='9')&& dis.value[i-1]==')'){
+                 cal+='x'+dis.value[i]
                 }
              else{
                 cal+=dis.value[i];
              }
             }
          while(cal.includes('(')){
-            cal=cal.slice(0,cal.lastIndexOf('('))+calculate(cal.slice(cal.lastIndexOf('(')+1,cal.slice(cal.indexOf(')'),cal.lastIndexOf('('))))+cal.slice((cal.indexOf(')', cal.lastIndexOf('(')))+1);
-         }
-         dis.value=string(calculate(cal));
+             let st = cal.lastIndexOf('(');
+             let end = cal.indexOf(')', st);
+             let ins = calculate(cal.slice(st + 1, end));
+             cal = cal.slice(0, st) + ins + cal.slice(end + 1);
+             }
+         dis.value=String(calculate(cal));
          b=dis.value.length;
          c=[];
          decuse=dis.value.includes('.');
@@ -143,3 +148,47 @@ function display(a){
 }
 }
 keypad.addEventListener('click',display);
+function calculate(A){
+ let nums=[];
+ let ops=[];
+ let num='';
+ for(let i=0;i<A.length;i++){
+    if((A[i]>='0' &&  A[i]<='9') || A[i]=='.' || (A[i]=='-' && num=='') ){
+        num+=A[i];
+    }
+    else{
+        nums.push(parseFloat(num));
+        ops.push(A[i]);
+        num='';
+    }
+ }
+  nums.push(parseFloat(num));
+  for(let i=0;i<ops.length;i++){
+    if(ops[i]=='x' || ops[i]=='÷'){
+        if (ops[i] == '÷' && nums[i + 1] == 0){
+            return 'nuh uh mister';
+        }
+        else if( ops[i]=='x'){
+         nums.splice(i, 2, nums[i]*nums[i+1]);
+         ops.splice(i, 1);
+         i--;
+        }
+        else{
+            nums.splice(i, 2, nums[i]/nums[i+1]);
+         ops.splice(i, 1);
+         i--;
+        }
+
+    }
+  }
+  let t=nums[0];
+  for( let i=0;i<ops.length;i++){
+      if(ops[i]=='+'){
+        t+=nums[i+1];
+      }
+      else{
+        t-=nums[i+1];
+      }
+  }
+  return Math.round(t*1e9)/1e9;
+}
