@@ -8,7 +8,7 @@ let open=true;
 function display(a){
  if(a.target.closest('button')){
      if (a.target.closest('button').dataset.val) {
-     if(a.target.closest('button').dataset.val=='1' || a.target.closest('button').dataset.val=='2' || a.target.closest('button').dataset.val=='3' || a.target.closest('button').dataset.val=='4' || a.target.closest('button').dataset.val=='5' || a.target.closest('button').dataset.val=='6' || a.target.closest('button').dataset.val=='7' || a.target.closest('button').dataset.val=='8' || a.target.closest('button').dataset.val=='9'  ){
+     if(a.target.closest('button').dataset.val>='1'&&  a.target.closest('button').dataset.val ){
          dis.value +=a.target.closest('button').dataset.val;
          b++;
          op=true;
@@ -46,6 +46,8 @@ function display(a){
         decuse=false;
         op=true;
         open=true;
+        document.getElementById('pre').textContent = '';
+
      }
      else if(a.target.closest('button').dataset.action=='delete'){
          if(dis.value.slice(-1)=='.' && b==1){
@@ -88,22 +90,55 @@ function display(a){
         }
      }
      else if(a.target.closest('button').dataset.action=='parens'){
-        if(open){
-            dis.value+='(';
-            open=false;
-            c.push(b);
-            op=false;
-            b=0;
-            decuse=false;
+         if(open){
+              dis.value+='(';
+              open=false;
+              c.push(b);
+              op=false;
+              b=0;
+              decuse=false;
 
         }
-        else if(open==false && op==true){
-            dis.value+=')';
-            open=true;
-            decuse=false;
-            
+         else if(open==false && op==true){
+              dis.value+=')';
+              open=true;
+             decuse=false;
+            }
         }
-     }
+     else if(a.target.closest('button').dataset.action=='equals'){
+         if(dis.value.slice(-1)=='('){
+             dis.value=dis.value.slice(0,-1);
+             open=true;
+            }
+         if(dis.value.slice(-1)=='+' || dis.value.slice(-1)=='-' || dis.value.slice(-1)=='x' || dis.value.slice(-1)=='÷' ){
+             dis.value=dis.value.slice(0,-1);
+            }
+         if(open ==false){
+             dis.value+=')';
+             open=true;
+            }
+         document.getElementById('pre').textContent = dis.value + ' =';
+         let cal=dis.value[0];
+         for(let i=1;i<dis.value.length;i++){
+             if(dis.value[i]=='(' && ((dis.value[i-1]>='0' && dis.value[i-1]<='9')|| dis.value[i-1] == ')')){
+                 cal+='x('
+                }
+             else if((dis.value[i-1]>='0' && dis.value[i-1]<='9')&& dis.value[i-1]==')'){
+                 cal='x'+dis.value[i]
+                }
+             else{
+                cal+=dis.value[i];
+             }
+            }
+         while(cal.includes('(')){
+            cal=cal.slice(0,cal.lastIndexOf('('))+calculate(cal.slice(cal.lastIndexOf('(')+1,cal.slice(cal.indexOf(')'),cal.lastIndexOf('('))))+cal.slice((cal.indexOf(')', cal.lastIndexOf('(')))+1);
+         }
+         dis.value=string(calculate(cal));
+         b=dis.value.length;
+         c=[];
+         decuse=dis.value.includes('.');
+         op=true;
+        }
     }
 }
 }
