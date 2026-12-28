@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Calculator</title>
   <link rel="stylesheet" href="cal.css" />
-  <link rel="stylesheet" href="https://googleapis.com" />
 
 </head>
 <body>
@@ -20,7 +19,10 @@
       <div class="keypad" id="keypad">
         <button type="button" class="k d" data-action="clear"><span>AC</span></button>
         <button type="button" class="k d" data-action="delete"><span>⌫</span></button>
-        <button type="button" class="k" data-action="parens"><span>( )</span></button>
+        <div class="p">
+         <button type="button" class="k" data-val="("><span>(</span></button>
+         <button type="button" class="k" data-val=")"><span>)</span></button>
+        </div>
         <button type="button" class="k op" data-val="÷"><span>÷</span></button>
 
         <button type="button" class="k" data-val="7"><span>7</span></button>
@@ -45,7 +47,7 @@
       </div>
 
     </main>
-  </div>
-</body>
+   </div>
   <script src="cal.js"></script>
+ </body>
 </html>

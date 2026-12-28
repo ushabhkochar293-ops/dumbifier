@@ -37,6 +37,19 @@ function display(a){
          b=0;
          op=false;
         }  
+        else if(a.target.closest('button').dataset.val='('){
+            dis.value+='(';
+            open++;
+            c.push(b);
+            op=false;
+            b=0;
+            decuse=false;
+        }
+        else if(a.target.closest('button').dataset.val=')' && open>0 && op==true){
+            dis.value+=')';
+            open--;
+            decuse=false;
+        }
     }
     else{
         if(a.target.closest('button').dataset.action=='clear'){
@@ -89,21 +102,6 @@ function display(a){
          dis.value=dis.value.slice(0,-1);
         }
      }
-     else if(a.target.closest('button').dataset.action == 'parens'){
-         if(open > 0 && op == true){
-              dis.value += ')';
-             open--;
-             decuse = false;
-            }
-         else{
-              dis.value += '(';
-             open++;
-             c.push(b);
-             op = false;
-             b = 0;
-             decuse = false;
-            }
-        }
      else if(a.target.closest('button').dataset.action=='equals'){
          if(dis.value.slice(-1)=='('){
              dis.value=dis.value.slice(0,-1);
@@ -167,6 +165,11 @@ function calculate(A){
     if(ops[i]=='x' || ops[i]=='÷'){
         if (ops[i] == '÷' && nums[i + 1] == 0){
             return 'nuh uh mister';
+        }
+        else if(A.target.closest('button').dataset.val==')' && open >0 && op==true ){
+            dis.vale +='(';
+            open--;
+            decuse=false;
         }
         else if( ops[i]=='x'){
          nums.splice(i, 2, nums[i]*nums[i+1]);

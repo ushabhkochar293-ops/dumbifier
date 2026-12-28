@@ -110,3 +110,13 @@
               0 4px 0 #065f46,
               0 0 16px rgba(0, 254, 186, 0.18);
 }
+.p{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px
+}
+.p .k{
+  padding: 0;
+  font-size:16px;
+  border-radius:12px;
+}
