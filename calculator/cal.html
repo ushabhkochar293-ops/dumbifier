@@ -9,11 +9,35 @@
 </head>
 <body>
   <div class="dabba">
-    <main class="cal">
-      
+    <main class="cal" id="cal">
+            <div class="top">
+        <div class="dial">
+          <button type="button" class="knob" id="knob" data-mode="std"></button>
+          <ul class="leds" id="leds">
+            <li class="led rn" data-mode="std"><span class="dot"></span>STD</li>
+            <li class="led" data-mode="sci"><span class="dot"></span>SCI</li>
+            <li class="led" data-mode="cnv"><span class="dot"></span>CNV</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bay">
+        <div class="stg" id="calstg">
+
       <div class="screen">
         <div class="pre" id="pre"></div>
         <input type="text" id="dis" readonly placeholder="0" />
+      </div>
+      <div class="sci" id="sci">
+        <button type="button" class="k s" data-val="sin("><span>sin</span></button>
+        <button type="button" class="k s" data-val="cos("><span>cos</span></button>
+        <button type="button" class="k s" data-val="tan("><span>tan</span></button>
+        <button type="button" class="k s" data-val="log("><span>log</span></button>
+        <button type="button" class="k s" data-val="√("><span>√</span></button>
+        <button type="button" class="k s" data-val="^"><span>xʸ</span></button>
+        <button type="button" class="k s" data-val="π"><span>π</span></button>
+        <button type="button" class="k s" data-val="e"><span>e</span></button>
+        <button type="button" class="k s" data-val="%"><span>%</span></button>
+        <button type="button" class="k s" data-val="!"><span>n!</span></button>
       </div>
 
       <div class="keypad" id="keypad">
@@ -44,6 +68,36 @@
         <button type="button" class="k" data-val="0"><span>0</span></button>
         <button type="button" class="k" data-val="."><span>.</span></button>
         <button type="button" class="k m" data-action="equals"><span>=</span></button>
+      </div>
+       </div>
+        <div class="cnv" id="cnv-stage">
+          <div class="cats" id="cnv-cats">
+            <button type="button" class="cat rn" data-cat="money">CUR</button>
+            <button type="button" class="cat" data-cat="length">LEN</button>
+            <button type="button" class="cat" data-cat="weight">MASS</button>
+            <button type="button" class="cat" data-cat="temp">TEMP</button>
+          </div>
+
+          <div class="slt">
+            <span class="s-lbl">FROM</span>
+            <div class="s-row">
+              <input type="number" id="cnv-in" placeholder="0" />
+              <select id="cnv-from"></select>
+            </div>
+          </div>
+
+          <button type="button" class="k swp" id="cnv-swap"><span>⇅ SWAP</span></button>
+
+          <div class="slt">
+            <span class="s-lbl">TO</span>
+            <div class="s-row">
+              <input type="text" id="cnv-out" readonly placeholder="0" />
+              <select id="cnv-to"></select>
+            </div>
+          </div>
+
+          <div class="rate" id="cnv-rate"></div>
+        </div>
       </div>
 
     </main>
