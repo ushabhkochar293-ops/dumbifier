@@ -61,8 +61,8 @@ o.connect(g);
 g.connect(audioCtx.destination);
 if(type=='key'){
     o.type='triangle';
-    o.frequency.exponentialRampToValueAtTime(75,n +0.045);
     o.frequency.setValueAtTime(320,n)
+    o.frequency.exponentialRampToValueAtTime(75,n +0.045);
     g.gain.setValueAtTime(0.32,n);
     g.gain.exponentialRampToValueAtTime(0.001,n+ 0.045);
     o.start(n);
@@ -70,13 +70,24 @@ if(type=='key'){
 
 }
 else if(type=='knob'){
-    o.type='square';
-    o.frequency.setValueAtTime(950,n);
-    o.frequency.exponentialRampToValueAtTime(220,n +0.018);
-    g.gain.setValueAtTime(0.14,n);
-    g.gain.exponentialRampToValueAtTime(0.001, n + 0.018);
-    o.start(n);
-    o.stop(n+ 0.018);
+    for( let i=0;i<5;i++){
+        let t=n+i*0.028;
+        let to=audioCtx.createOscillator();
+        let tg=audioCtx.createGain();
+        to.connect(tg);
+        tg.connect(audioCtx.destination);
+     to.type='square';
+     to.frequency.setValueAtTime(1250+i*160,t);
+     to.frequency.exponentialRampToValueAtTime( 280,t+0.014);
+    
+     tg.gain.setValueAtTime(0.16,t);
+     tg.gain.exponentialRampToValueAtTime(0.001,t+0.014);
+
+     to.start(t);
+     to.stop(t+0.014);
+
+    }
+
 }
 else if( type=='flash'){
     o.type='sine';
